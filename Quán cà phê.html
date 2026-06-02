@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Chill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#18110f;color:white;overflow-x:hidden;}
+header{position:fixed;top:0;width:100%;padding:20px 8%;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.55);backdrop-filter:blur(12px);z-index:1000;}
+.logo{font-size:28px;font-weight:700;color:#ffcc80;cursor:pointer;}
+nav a{color:white;text-decoration:none;margin-left:28px;transition:0.3s;font-size:15px;cursor:pointer;}
+nav a:hover{color:#ffcc80;}
+.section{display:block;opacity:0;pointer-events:none;transition:opacity 0.4s ease;position:absolute;width:100%;}
+.section.active{opacity:1;pointer-events:all;position:relative;}
+.hero{min-height:100vh;background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1600&auto=format&fit=crop');background-size:cover;background-position:center;display:flex;align-items:center;padding:0 8%;}
+.hero-content{max-width:650px;}
+.hero-content h1{font-size:65px;line-height:1.1;margin-bottom:25px;}
+.hero-content span{color:#ffcc80;}
+.hero-content p{color:#ddd;line-height:1.9;margin-bottom:35px;font-size:17px;}
+.hero-btn{display:flex;gap:20px;flex-wrap:wrap;}
+.btn{padding:14px 32px;border:none;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;transition:0.3s;}
+.btn-main{background:#ffcc80;color:#2d1b16;}
+.btn-main:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(255,204,128,0.4);}
+.btn-outline{background:transparent;border:2px solid white;color:white;}
+.btn-outline:hover{background:white;color:black;transform:translateY(-4px);}
+.features{padding:100px 8%;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.feature-box{background:#241916;padding:40px 30px;border-radius:25px;text-align:center;transition:0.4s;}
+.feature-box:hover{transform:translateY(-10px);background:#2f211d;}
+.feature-box h3{margin:16px 0 12px;color:#ffcc80;font-size:22px;}
+.feature-box p{color:#bbb;line-height:1.8;}
+.about{padding:100px 8%;display:flex;align-items:center;gap:60px;flex-wrap:wrap;}
+.about img{width:450px;max-width:100%;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+.about-text h2{font-size:46px;margin-bottom:20px;line-height:1.2;}
+.about-text p{color:#ccc;line-height:1.9;margin-bottom:25px;}
+.menu{padding:100px 8%;}
+.section-title{text-align:center;margin-bottom:60px;}
+.section-title h2{font-size:50px;color:#ffcc80;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:35px;}
+.card{background:#241916;border-radius:25px;overflow:hidden;transition:0.4s;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+.card:hover{transform:translateY(-10px);}
+.card img{width:100%;height:250px;object-fit:cover;}
+.card-content{padding:25px;}
+.card-content h3{margin-bottom:10px;font-size:23px;}
+.card-content p{color:#bbb;margin-bottom:15px;}
+.price{color:#ffcc80;font-size:21px;font-weight:600;}
+.card-btn{margin-top:15px;padding:10px 22px;background:#ffcc80;color:#2d1b16;border:none;border-radius:50px;font-size:14px;font-weight:600;cursor:pointer;transition:0.3s;width:100%;}
+.card-btn:hover{background:#ffd9a0;transform:scale(1.02);}
+.gallery{padding:100px 8%;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.gallery-grid img{width:100%;height:250px;object-fit:cover;border-radius:20px;transition:0.4s;cursor:pointer;}
+.gallery-grid img:hover{transform:scale(1.05);}
+.contact{padding:100px 8%;text-align:center;}
+.contact h2{font-size:48px;color:#ffcc80;margin-bottom:25px;}
+.contact p{color:#ccc;margin-bottom:15px;font-size:17px;}
+.contact-form{max-width:500px;margin:40px auto 0;display:flex;flex-direction:column;gap:16px;}
+.contact-form input,.contact-form textarea{padding:14px 18px;border-radius:12px;border:1px solid #3a2a24;background:#241916;color:white;font-size:15px;font-family:'Poppins',sans-serif;outline:none;transition:0.3s;}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#ffcc80;}
+.contact-form textarea{height:120px;resize:vertical;}
+.contact-form button{padding:14px;background:#ffcc80;color:#2d1b16;border:none;border-radius:50px;font-size:16px;font-weight:600;cursor:pointer;transition:0.3s;}
+.contact-form button:hover{background:#ffd9a0;transform:translateY(-3px);}
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:2000;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#241916;border-radius:25px;padding:40px;width:90%;max-width:480px;position:relative;}
+.modal h2{color:#ffcc80;font-size:28px;margin-bottom:25px;text-align:center;}
+.modal-form{display:flex;flex-direction:column;gap:14px;}
+.modal-form input,.modal-form select{padding:13px 16px;border-radius:12px;border:1px solid #3a2a24;background:#18110f;color:white;font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:0.3s;}
+.modal-form input:focus,.modal-form select:focus{border-color:#ffcc80;}
+.modal-form select option{background:#18110f;}
+.modal-form button{padding:14px;background:#ffcc80;color:#2d1b16;border:none;border-radius:50px;font-size:15px;font-weight:600;cursor:pointer;transition:0.3s;margin-top:6px;}
+.modal-form button:hover{background:#ffd9a0;}
+.modal-close{position:absolute;top:16px;right:20px;background:none;border:none;color:#aaa;font-size:22px;cursor:pointer;}
+.modal-close:hover{color:white;}
+.toast{position:fixed;bottom:30px;right:30px;background:#ffcc80;color:#2d1b16;padding:14px 24px;border-radius:50px;font-weight:600;font-size:14px;z-index:3000;opacity:0;transform:translateY(20px);transition:0.4s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.music-btn{position:fixed;bottom:30px;left:30px;width:50px;height:50px;border-radius:50%;background:#ffcc80;color:#2d1b16;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;z-index:3000;box-shadow:0 4px 15px rgba(255,204,128,0.4);transition:0.3s;border:none;}
+.music-btn:hover{transform:scale(1.1);}
+footer{background:#100b09;padding:30px;text-align:center;color:#999;}
+@media(max-width:900px){.about{flex-direction:column;}.about img{width:100%;}}
+@media(max-width:700px){header{flex-direction:column;gap:12px;padding:16px 5%;}nav a{margin:0 8px;font-size:13px;}.hero-content h1{font-size:40px;}.hero{text-align:center;justify-content:center;}.hero-btn{justify-content:center;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="showSection('home')">☕ Coffee Chill</div>
+  <nav>
+    <a onclick="showSection('home')">Trang chủ</a>
+    <a onclick="showSection('about')">Giới thiệu</a>
+    <a onclick="showSection('menu')">Menu</a>
+    <a onclick="showSection('gallery')">Bộ sưu tập</a>
+    <a onclick="showSection('contact')">Liên hệ</a>
+  </nav>
+</header>
+
+<div id="sec-home" class="section active">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Thưởng thức <span>cà phê</span> trong không gian hiện đại</h1>
+      <p>Một nơi dành cho sự thư giãn, sáng tạo và những cuộc trò chuyện đầy cảm hứng.</p>
+      <div class="hero-btn">
+        <button class="btn btn-main" onclick="openModal()">Đặt bàn ngay</button>
+        <button class="btn btn-outline" onclick="showSection('menu')">Xem menu</button>
+      </div>
+    </div>
+  </section>
+  <section class="features">
+    <div class="feature-box"><div style="font-size:40px">☕</div><h3>Cà phê chất lượng</h3><p>Hạt cà phê tuyển chọn với hương vị đậm đà tự nhiên.</p></div>
+    <div class="feature-box"><div style="font-size:40px">🎵</div><h3>Không gian chill</h3><p>Thiết kế hiện đại, âm nhạc nhẹ nhàng và ánh đèn ấm áp.</p></div>
+    <div class="feature-box"><div style="font-size:40px">📶</div><h3>Wifi tốc độ cao</h3><p>Thoải mái học tập, làm việc và giải trí mọi lúc.</p></div>
+  </section>
+  <footer>© 2026 Coffee Chill — Designed With HTML & CSS</footer>
+</div>
+
+<div id="sec-about" class="section">
+  <div style="padding-top:80px">
+    <section class="about">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop">
+      <div class="about-text">
+        <h2>Không gian dành cho mọi cảm hứng</h2>
+        <p>Coffee Chill mang phong cách tối giản hiện đại, kết hợp ánh sáng vàng ấm và nội thất sang trọng.</p>
+        <p>Đây là nơi lý tưởng để gặp gỡ bạn bè, học tập hoặc đơn giản là tận hưởng một buổi chiều yên bình.</p>
+        <button class="btn btn-main" onclick="openModal()">Đặt bàn ngay</button>
+      </div>
+    </section>
+    <footer>© 2026 Coffee Chill — Designed With HTML & CSS</footer>
+  </div>
+</div>
+
+<div id="sec-menu" class="section">
+  <div style="padding-top:90px">
+    <section class="menu">
+      <div class="section-title"><h2>Menu nổi bật</h2></div>
+      <div class="cards">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop">
+          <div class="card-content"><h3>Cà Phê Đen</h3><p>Hương vị truyền thống đậm đà.</p><div class="price">25.000đ</div><button class="card-btn" onclick="showToast('Đã thêm Cà Phê Đen ☕')">Thêm vào giỏ</button></div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=1200&auto=format&fit=crop">
+          <div class="card-content"><h3>Latte</h3><p>Sự kết hợp hoàn hảo giữa sữa và espresso.</p><div class="price">40.000đ</div><button class="card-btn" onclick="showToast('Đã thêm Latte ☕')">Thêm vào giỏ</button></div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop">
+          <div class="card-content"><h3>Cappuccino</h3><p>Lớp foam mềm mịn cùng hương thơm quyến rũ.</p><div class="price">45.000đ</div><button class="card-btn" onclick="showToast('Đã thêm Cappuccino ☕')">Thêm vào giỏ</button></div>
+        </div>
+      </div>
+    </section>
+    <footer>© 2026 Coffee Chill — Designed With HTML & CSS</footer>
+  </div>
+</div>
+
+<div id="sec-gallery" class="section">
+  <div style="padding-top:90px">
+    <section class="gallery">
+      <div class="section-title"><h2>Bộ sưu tập</h2></div>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1200&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop">
+      </div>
+    </section>
+    <footer>© 2026 Coffee Chill — Designed With HTML & CSS</footer>
+  </div>
+</div>
+
+<div id="sec-contact" class="section">
+  <div style="padding-top:90px">
+    <section class="contact">
+      <h2>Liên hệ</h2>
+      <p>📍 Quảng Nam, Đà Nẵng</p>
+      <p>📞 0919 080 514</p>
+      <p>📧 trannguyenphucnguyen2014@gmail.com</p>
+      <div class="contact-form">
+        <input type="text" id="cf-name" placeholder="Họ và tên">
+        <input type="text" id="cf-phone" placeholder="Số điện thoại">
+        <textarea id="cf-msg" placeholder="Nội dung tin nhắn..."></textarea>
+        <button onclick="submitContact()">Gửi tin nhắn</button>
+      </div>
+    </section>
+    <footer>© 2026 Coffee Chill — Designed With HTML & CSS</footer>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>🪑 Đặt bàn</h2>
+    <div class="modal-form">
+      <input type="text" id="m-name" placeholder="Họ và tên">
+      <input type="tel" id="m-phone" placeholder="Số điện thoại">
+      <input type="date" id="m-date">
+      <input type="time" id="m-time" value="08:00">
+      <select id="m-guests">
+        <option value="">Số người</option>
+        <option>1 người</option><option>2 người</option>
+        <option>3–4 người</option><option>5–6 người</option><option>7+ người</option>
+      </select>
+      <button onclick="submitBooking()">Xác nhận đặt bàn</button>
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="nastelbom-lofi-chill-372954.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Bật/tắt nhạc">🔇</button>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showSection(id) {
+  const current = document.querySelector('.section.active');
+  const next = document.getElementById('sec-' + id);
+  if (current === next) return;
+  current.style.opacity = '0';
+  current.style.pointerEvents = 'none';
+  setTimeout(() => {
+    current.classList.remove('active');
+    current.style.opacity = '';
+    current.style.pointerEvents = '';
+    next.classList.add('active');
+    next.style.opacity = '0';
+    requestAnimationFrame(() => requestAnimationFrame(() => next.style.opacity = '1'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 350);
+}
+
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('m-date').min = today;
+  document.getElementById('m-date').value = today;
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function closeModalOutside(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function submitBooking() {
+  const name = document.getElementById('m-name').value.trim();
+  const phone = document.getElementById('m-phone').value.trim();
+  const date = document.getElementById('m-date').value;
+  const guests = document.getElementById('m-guests').value;
+  if (!name || !phone || !date || !guests) { showToast('⚠️ Vui lòng điền đầy đủ!'); return; }
+  closeModal();
+  showToast('✅ Đặt bàn thành công! Hẹn gặp bạn 🎉');
+}
+
+function submitContact() {
+  const name = document.getElementById('cf-name').value.trim();
+  const phone = document.getElementById('cf-phone').value.trim();
+  const msg = document.getElementById('cf-msg').value.trim();
+  if (!name || !phone || !msg) { showToast('⚠️ Vui lòng điền đầy đủ!'); return; }
+  document.getElementById('cf-name').value = '';
+  document.getElementById('cf-phone').value = '';
+  document.getElementById('cf-msg').value = '';
+  showToast('✅ Gửi thành công! Chúng tôi sẽ liên hệ sớm.');
+}
+
+const music = document.getElementById('bgMusic');
+const btn = document.getElementById('musicBtn');
+let playing = false;
+function toggleMusic() {
+  if (playing) { music.pause(); btn.textContent = '🔇'; }
+  else { music.play(); btn.textContent = '🎵'; }
+  playing = !playing;
+}
+</script>
+
+</body>
+</html>
